@@ -665,6 +665,13 @@ p {
   align-items: start;
 }
 
+.care-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
 .faq-list {
   display: grid;
   gap: 0.9rem;

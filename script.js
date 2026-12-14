@@ -75,6 +75,7 @@ const noteInput = document.getElementById('order-note');
 const dmPreview = document.getElementById('dm-preview');
 const copyBtn = document.getElementById('copy-dm-btn');
 const copyStatus = document.getElementById('copy-status');
+const emailOrderBtn = document.getElementById('email-order-btn');
 
 function renderCollection(filter = 'all') {
   const visible =
@@ -132,6 +133,9 @@ function updateDmPreview() {
   ].filter(Boolean);
 
   dmPreview.value = parts.join(' ');
+  const subject = encodeURIComponent(`Velmira Candle Order: ${qty}x ${candle}`);
+  const body = encodeURIComponent(dmPreview.value);
+  emailOrderBtn.href = `mailto:queries.velmira@gmail.com?subject=${subject}&body=${body}`;
   copyStatus.textContent = '';
 }
 
