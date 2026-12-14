@@ -31,45 +31,6 @@ const CANDLES = [
     glow: 'rgba(232, 165, 178, 0.24)',
     ctaLabel: 'Reserve via DM',
   },
-  {
-    id: 'assam-tea-cedar',
-    name: 'Assam Tea & Cedar',
-    status: 'upcoming',
-    badge: 'Upcoming Edition',
-    scentProfile: 'Black Tea Leaf · Smoked Cedar · Bergamot',
-    description:
-      'Inspired by misty Assam mornings—earthy tea leaves balanced with warm cedarwood and a crisp citrus top note.',
-    priceLabel: 'Pre-Order via DM',
-    image: null,
-    glow: 'rgba(212, 175, 99, 0.16)',
-    ctaLabel: 'Reserve via DM',
-  },
-  {
-    id: 'midnight-oud-amber',
-    name: 'Midnight Oud & Amber',
-    status: 'upcoming',
-    badge: 'Upcoming Edition',
-    scentProfile: 'Golden Resin · Sandalwood · Spiced Cardamom',
-    description:
-      'Deep, velvet evening warmth crafted for quiet nights—rich golden amber layered with soft sandalwood and aromatic spice.',
-    priceLabel: 'Pre-Order via DM',
-    image: null,
-    glow: 'rgba(212, 175, 99, 0.2)',
-    ctaLabel: 'Reserve via DM',
-  },
-  {
-    id: 'ivory-vanilla-jasmine',
-    name: 'Ivory Vanilla & Jasmine',
-    status: 'upcoming',
-    badge: 'Upcoming Edition',
-    scentProfile: 'Night Jasmine · Vanilla Bean · Soft Cashmere',
-    description:
-      'Delicate white florals wrapped in creamy Madagascar vanilla—gentle, romantic, and comforting on any bedside table.',
-    priceLabel: 'Pre-Order via DM',
-    image: null,
-    glow: 'rgba(238, 214, 161, 0.16)',
-    ctaLabel: 'Reserve via DM',
-  },
 ];
 
 const BOTANICAL_SVG = `
