@@ -18,6 +18,20 @@ const CANDLES = [
     ctaLabel: 'DM to Order',
   },
   {
+    id: 'sandalwood-bloom',
+    name: 'Sandalwood Bloom',
+    status: 'upcoming',
+    badge: 'Launching Soon',
+    scentProfile: 'Warm Sandalwood · Blush Floral · Soft Musk',
+    description:
+      'Hand-poured blush-pink wax crowned with a sculpted pink wax bloom. Warm, woody, and floral—launching soon from Velmira.',
+    priceLabel: 'Pre-Order via DM',
+    image: 'assets/images/sandalwood-bloom.jpg',
+    imageAlt: 'Velmira Sandalwood Bloom candle in a clear glass jar with blush-pink wax and a sculpted pink floral topper',
+    glow: 'rgba(232, 165, 178, 0.24)',
+    ctaLabel: 'Reserve via DM',
+  },
+  {
     id: 'assam-tea-cedar',
     name: 'Assam Tea & Cedar',
     status: 'upcoming',
