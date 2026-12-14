@@ -85,6 +85,8 @@ const orderDialog = document.getElementById('order-dialog');
 const candleSelect = document.getElementById('order-candle');
 const qtyInput = document.getElementById('order-qty');
 const cityInput = document.getElementById('order-city');
+const pincodeInput = document.getElementById('order-pincode');
+const phoneInput = document.getElementById('order-phone');
 const noteInput = document.getElementById('order-note');
 const dmPreview = document.getElementById('dm-preview');
 const copyBtn = document.getElementById('copy-dm-btn');
@@ -137,11 +139,15 @@ function updateDmPreview() {
   const candle = candleSelect.value || 'Lavender Dream';
   const qty = Math.max(1, Number(qtyInput.value) || 1);
   const city = cityInput.value.trim();
+  const pincode = pincodeInput.value.trim();
+  const phone = phoneInput.value.trim();
   const note = noteInput.value.trim();
 
   const parts = [
     `Hi Velmira! I'd love to order ${qty}x ${candle}.`,
     city ? `Delivery area: ${city}.` : '',
+    pincode ? `PIN Code: ${pincode}.` : '',
+    phone ? `Contact: ${phone}.` : '',
     note ? `Note: ${note}.` : '',
     'Please share price & availability!',
   ].filter(Boolean);
@@ -182,7 +188,7 @@ document.addEventListener('click', (event) => {
 });
 
 // Update DM preview on input
-[candleSelect, qtyInput, cityInput, noteInput].forEach((el) => {
+[candleSelect, qtyInput, cityInput, pincodeInput, phoneInput, noteInput].forEach((el) => {
   el.addEventListener('input', updateDmPreview);
 });
 
