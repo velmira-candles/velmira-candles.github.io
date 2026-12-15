@@ -18,6 +18,26 @@ const CANDLES = [
     ctaLabel: 'DM to Order',
   },
   {
+    id: 'daisy-daydream',
+    name: 'Daisy Daydream',
+    status: 'available',
+    badge: 'Available Now',
+    scentProfile: 'Fresh Lemongrass · Soy & Gel · Botanical Top',
+    description:
+      'Hand-poured soy & gel candle with vibrant lemongrass fragrance. Available in 100g daisy-topped tumbler, 35g botanical jar, or together as a set.',
+    priceLabel: '100g / 35g · DM',
+    image: 'assets/images/daisy-daydream-set.jpg',
+    imageAlt: 'Velmira Daisy Daydream 100g and 35g lemongrass soy & gel candles together',
+    gallery: [
+      { label: 'All', src: 'assets/images/daisy-daydream-set.jpg', alt: 'Velmira Daisy Daydream 100g and 35g lemongrass candles together' },
+      { label: '100g', src: 'assets/images/daisy-daydream-100g.jpg', alt: 'Velmira Daisy Daydream 100g lemongrass soy & gel candle with white daisy topper' },
+      { label: '35g', src: 'assets/images/daisy-daydream-35g.jpg', alt: 'Velmira Daisy Daydream small 35g lemongrass gel candle with teal botanicals' },
+    ],
+    orderOptions: ['Daisy Daydream (100g)', 'Daisy Daydream (35g)', 'Daisy Daydream (100g + 35g Set)'],
+    glow: 'rgba(176, 206, 94, 0.22)',
+    ctaLabel: 'DM to Order',
+  },
+  {
     id: 'sandalwood-bloom',
     name: 'Sandalwood Bloom',
     status: 'upcoming',
@@ -67,11 +87,23 @@ function renderCollection(filter = 'all') {
         ? `<img src="${candle.image}" alt="${candle.imageAlt}" width="800" height="600" loading="lazy" decoding="async">`
         : `<div class="candle-botanical-art" style="--card-glow: ${candle.glow};">${BOTANICAL_SVG}</div>`;
 
+      const gallerySwitcher = candle.gallery
+        ? `<div class="gallery-pills" role="group" aria-label="${candle.name} size photos">${candle.gallery
+            .map(
+              (g, idx) =>
+                `<button type="button" class="gallery-pill${idx === 0 ? ' is-active' : ''}" data-gallery-src="${g.src}" data-gallery-alt="${g.alt}">${g.label}</button>`
+            )
+            .join('')}</div>`
+        : '';
+
+      const defaultOrderName = candle.orderOptions ? candle.orderOptions[0] : candle.name;
+
       return `
         <article class="candle-card">
           <div class="candle-visual">
             ${visual}
             <span class="status-badge ${badgeClass}">${candle.badge}</span>
+            ${gallerySwitcher}
           </div>
           <div class="candle-head">
             <p class="candle-scent">${candle.scentProfile}</p>
@@ -80,7 +112,7 @@ function renderCollection(filter = 'all') {
           <p class="candle-body">${candle.description}</p>
           <div class="candle-foot">
             <span class="candle-price">${candle.priceLabel}</span>
-            <button type="button" class="btn btn-outline btn-sm" data-open-order="${candle.name}">
+            <button type="button" class="btn btn-outline btn-sm" data-open-order="${defaultOrderName}">
               ${candle.ctaLabel}
             </button>
           </div>
@@ -91,9 +123,10 @@ function renderCollection(filter = 'all') {
 }
 
 function populateCandleSelect() {
-  candleSelect.innerHTML = CANDLES.map(
-    (c) => `<option value="${c.name}">${c.name} (${c.badge})</option>`
-  ).join('');
+  candleSelect.innerHTML = CANDLES.flatMap((c) => {
+    const names = c.orderOptions || [c.name];
+    return names.map((n) => `<option value="${n}">${n} (${c.badge})</option>`);
+  }).join('');
 }
 
 function updateDmPreview() {
@@ -141,8 +174,21 @@ filterButtons.forEach((btn) => {
   });
 });
 
-// Delegated order trigger
+// Delegated order trigger & card gallery switcher
 document.addEventListener('click', (event) => {
+  const galleryBtn = event.target.closest('[data-gallery-src]');
+  if (galleryBtn) {
+    const card = galleryBtn.closest('.candle-card');
+    const img = card.querySelector('.candle-visual img');
+    if (img) {
+      img.src = galleryBtn.dataset.gallerySrc;
+      img.alt = galleryBtn.dataset.galleryAlt;
+    }
+    card.querySelectorAll('.gallery-pill').forEach((p) => p.classList.remove('is-active'));
+    galleryBtn.classList.add('is-active');
+    return;
+  }
+
   const trigger = event.target.closest('[data-open-order]');
   if (!trigger) return;
   openOrderModal(trigger.dataset.openOrder);

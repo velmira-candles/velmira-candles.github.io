@@ -569,6 +569,36 @@ p {
   color: var(--gold-300);
 }
 
+.gallery-pills {
+  position: absolute;
+  inset-block-end: 0.7rem;
+  inset-inline-end: 0.7rem;
+  display: inline-flex;
+  gap: 0.3rem;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: rgba(14, 13, 12, 0.75);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(212, 175, 99, 0.28);
+}
+
+.gallery-pill {
+  padding: 0.2rem 0.55rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gallery-pill.is-active {
+  background: var(--gold-400);
+  color: #120f0b;
+}
+
 .candle-head {
   padding: 1.25rem 1.25rem 0.4rem;
 }
