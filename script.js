@@ -10,11 +10,11 @@ const CANDLES = [
     badge: 'Available Now',
     scentProfile: 'Soft Lavender · Chamomile · White Musk',
     description:
-      'Our debut hand-poured candle in pastel periwinkle wax, crowned with a sculpted pale lavender wax daisy. Calming, cozy, and gift-ready.',
+      'Our debut hand-poured candle in powder-blue wax, crowned with a sculpted blue-and-white wax daisy. Calming, cozy, and gift-ready.',
     priceLabel: 'DM for Price',
     image: 'assets/images/lavender-dream-detail.jpg',
-    imageAlt: 'Velmira Lavender Dream candle with sculpted wax daisy topper',
-    glow: 'rgba(168, 155, 201, 0.24)',
+    imageAlt: 'Velmira Lavender Dream candle with sculpted powder-blue and white wax daisy topper',
+    glow: 'rgba(145, 173, 214, 0.24)',
     ctaLabel: 'DM to Order',
   },
   {
