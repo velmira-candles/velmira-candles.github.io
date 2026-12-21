@@ -40,16 +40,16 @@ const CANDLES = [
   {
     id: 'sandalwood-bloom',
     name: 'Sandalwood Bloom',
-    status: 'upcoming',
-    badge: 'Launching Soon',
+    status: 'available',
+    badge: 'Available Now',
     scentProfile: 'Warm Sandalwood · Blush Floral · Soft Musk',
     description:
-      'Hand-poured blush-pink wax crowned with a sculpted pink wax bloom. Warm, woody, and floral—launching soon from Velmira.',
-    priceLabel: 'Pre-Order via DM',
+      'Hand-poured blush-pink wax crowned with a sculpted pink wax bloom. Warm, woody, and floral—ready to bring calm elegance to your space.',
+    priceLabel: 'DM for Price',
     image: 'assets/images/sandalwood-bloom.jpg',
     imageAlt: 'Velmira Sandalwood Bloom candle in a clear glass jar with blush-pink wax and a sculpted pink floral topper',
     glow: 'rgba(232, 165, 178, 0.24)',
-    ctaLabel: 'Reserve via DM',
+    ctaLabel: 'DM to Order',
   },
   {
     id: 'floral-tealights',
@@ -142,8 +142,13 @@ function renderCollection(filter = 'all') {
     .join('');
 }
 
-function populateCandleSelect() {
-  candleSelect.innerHTML = CANDLES.flatMap((c) => {
+function populateCandleSelect(filterName) {
+  const targetCandle = filterName
+    ? CANDLES.find((c) => c.name === filterName || (c.orderOptions && c.orderOptions.includes(filterName)))
+    : null;
+  const list = targetCandle ? [targetCandle] : CANDLES;
+
+  candleSelect.innerHTML = list.flatMap((c) => {
     const names = c.orderOptions || [c.name];
     return names.map((n) => `<option value="${n}">${n} (${c.badge})</option>`);
   }).join('');
@@ -174,6 +179,7 @@ function updateDmPreview() {
 }
 
 function openOrderModal(candleName) {
+  populateCandleSelect(candleName);
   if (candleName) {
     candleSelect.value = candleName;
   }
