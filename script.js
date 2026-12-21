@@ -51,6 +51,26 @@ const CANDLES = [
     glow: 'rgba(232, 165, 178, 0.24)',
     ctaLabel: 'Reserve via DM',
   },
+  {
+    id: 'floral-tealights',
+    name: 'Floral Tealights',
+    status: 'available',
+    badge: 'Available Now',
+    scentProfile: 'Pastel Blooms · Rose & Hibiscus · Festive',
+    description:
+      'Hand-poured floral tealight candles sculpted in delicate rose and hibiscus shapes across pastel pink, peach, yellow, blue, and blush hues. Ideal for pooja thalis, festive décor, and thoughtful gifting.',
+    priceLabel: 'Set / Singles · DM',
+    image: 'assets/images/floral-tealight-trio.jpg',
+    imageAlt: 'Hand holding yellow, pink, and blue sculpted floral tealight candles by Velmira',
+    gallery: [
+      { label: 'Trio', src: 'assets/images/floral-tealight-trio.jpg', alt: 'Yellow, pink, and blue sculpted hibiscus tealight candles' },
+      { label: 'Rose', src: 'assets/images/floral-tealight-rose.jpg', alt: 'Pink sculpted rose tealight candle with peach and pink floral tealights' },
+      { label: 'Festive', src: 'assets/images/floral-tealight-festive.jpg', alt: 'Assorted pastel floral tealight candles arranged on a festive brass thali' },
+    ],
+    orderOptions: ['Floral Tealights (Assorted Set)', 'Floral Tealights (Single / Custom Pack)'],
+    glow: 'rgba(245, 182, 193, 0.24)',
+    ctaLabel: 'DM to Order',
+  },
 ];
 
 const BOTANICAL_SVG = `
