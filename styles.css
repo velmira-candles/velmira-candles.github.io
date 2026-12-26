@@ -455,6 +455,10 @@ p {
 }
 
 /* Collection */
+.collection {
+  border-block-start: 1px solid var(--border-subtle);
+}
+
 .section-header {
   display: flex;
   flex-wrap: wrap;
