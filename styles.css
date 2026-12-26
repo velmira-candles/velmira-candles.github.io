@@ -273,6 +273,19 @@ p {
   color: var(--gold-300);
 }
 
+.social-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.social-icon {
+  display: inline-block;
+  inline-size: 1.05em;
+  block-size: 1.05em;
+  flex-shrink: 0;
+}
+
 /* Hero */
 .hero-grid {
   display: grid;
