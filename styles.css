@@ -640,6 +640,107 @@ p {
   white-space: nowrap;
 }
 
+/* Price List */
+.price-list-card {
+  margin-block-start: clamp(2.5rem, 5vw, 3.75rem);
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 85% 15%, rgba(212, 175, 99, 0.1), transparent 52%),
+    var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+  max-inline-size: 760px;
+  margin-inline: auto;
+}
+
+.price-list-head {
+  text-align: center;
+  margin-block-end: 1.75rem;
+}
+
+.price-list-head .eyebrow {
+  margin-block-end: 0.4rem;
+}
+
+.price-list-head h3 {
+  font-size: clamp(1.9rem, 3.5vw, 2.5rem);
+  color: var(--gold-300);
+  margin: 0;
+}
+
+.price-list-items {
+  list-style: none;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  display: grid;
+  gap: 0.95rem;
+}
+
+.price-list-items li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: 1rem;
+}
+
+.price-name {
+  color: var(--text-primary);
+  font-weight: 400;
+}
+
+.price-dots {
+  flex: 1 1 20px;
+  border-block-end: 1px dotted rgba(212, 175, 99, 0.4);
+  transform: translateY(-4px);
+}
+
+.price-amount {
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  font-weight: 600;
+  color: var(--gold-300);
+  white-space: nowrap;
+}
+
+.price-offer-banner {
+  text-align: center;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: rgba(212, 175, 99, 0.08);
+  border: 1px solid var(--border-subtle);
+}
+
+.offer-title {
+  margin: 0 0 0.2rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.offer-sub {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.offer-sub a {
+  color: var(--gold-300);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .price-list-items li {
+    font-size: 0.92rem;
+    gap: 0.45rem;
+  }
+
+  .price-amount {
+    font-size: 1.1rem;
+  }
+}
+
 /* Craft */
 .craft {
   background: var(--bg-surface);

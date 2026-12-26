@@ -11,7 +11,7 @@ const CANDLES = [
     scentProfile: 'Soft Lavender · Chamomile · White Musk',
     description:
       'Our debut hand-poured candle in powder-blue wax, crowned with a sculpted blue-and-white wax daisy. Calming, cozy, and gift-ready.',
-    priceLabel: 'DM for Price',
+    priceLabel: '₹299 onwards',
     image: 'assets/images/lavender-dream-detail.jpg',
     imageAlt: 'Velmira Lavender Dream candle with sculpted powder-blue and white wax daisy topper',
     glow: 'rgba(145, 173, 214, 0.24)',
@@ -25,7 +25,7 @@ const CANDLES = [
     scentProfile: 'Fresh Lemongrass · Soy & Gel · Botanical Top',
     description:
       'Hand-poured soy & gel candle with vibrant lemongrass fragrance. Available in 100g daisy-topped tumbler, 35g botanical jar, or together as a set.',
-    priceLabel: '100g / 35g · DM',
+    priceLabel: '₹299 onwards',
     image: 'assets/images/daisy-daydream-set.jpg',
     imageAlt: 'Velmira Daisy Daydream 100g and 35g lemongrass soy & gel candles together',
     gallery: [
@@ -35,6 +35,72 @@ const CANDLES = [
     ],
     orderOptions: ['Daisy Daydream (100g)', 'Daisy Daydream (35g)', 'Daisy Daydream (100g + 35g Set)'],
     glow: 'rgba(176, 206, 94, 0.22)',
+    ctaLabel: 'DM to Order',
+  },
+  {
+    id: 'hawaiian-sunset',
+    name: 'Hawaiian Sunset',
+    status: 'available',
+    badge: 'Available Now',
+    scentProfile: 'Hawaiian Breeze · Signature Glass · Tropical',
+    description:
+      'A signature layered glass candle blending a creamy ivory base with vibrant sunset-orange wax and sculpted chunks. Smells like a tropical escape.',
+    priceLabel: '₹449 onwards',
+    image: 'assets/images/hawaiian-sunset.jpg',
+    imageAlt: 'Velmira Hawaiian Sunset signature glass candle with layered cream and orange wax chunks beside hibiscus flowers',
+    glow: 'rgba(244, 154, 62, 0.24)',
+    ctaLabel: 'DM to Order',
+  },
+  {
+    id: 'hibiscus-bloom-tealights',
+    name: 'Hibiscus Bloom Tealights',
+    status: 'available',
+    badge: 'Available Now',
+    scentProfile: 'Red Hibiscus & Rose · Handmade Flower Tealights',
+    description:
+      'Sculpted crimson hibiscus and frosted-rose wax tealights poured into classic metal cups. Lovely for festive evenings, table styling, and gifting.',
+    priceLabel: '₹49 each · Pack from ₹279',
+    image: 'assets/images/hibiscus-bloom-tealights.jpg',
+    imageAlt: 'Velmira Hibiscus Bloom deep red hibiscus and frosted rose flower tealight candles in silver cups',
+    orderOptions: [
+      'Hibiscus Bloom Tealight (Single · ₹49)',
+      'Hibiscus Bloom Tealight Pack of 6 (₹279)',
+      'Hibiscus Bloom Tealight Pack of 12 (₹499)',
+    ],
+    glow: 'rgba(198, 56, 68, 0.24)',
+    ctaLabel: 'DM to Order',
+  },
+  {
+    id: 'flower-puja-tealights',
+    name: 'Flower Puja Tealights',
+    status: 'available',
+    badge: 'Available Now',
+    scentProfile: 'Assorted Pastel Florals · Puja & Gifting',
+    description:
+      'Delicate hand-sculpted flower tealights in blush pink, peach, blue, yellow, and cream—made to brighten daily rituals, pujas, and celebrations.',
+    priceLabel: '₹49 each · Pack from ₹279',
+    image: 'assets/images/flower-puja-tealights.jpg',
+    imageAlt: 'Velmira Flower Puja Tealights in pastel pink, peach, blue, yellow, and cream flower shapes',
+    orderOptions: [
+      'Flower Puja Tealight (Single · ₹49)',
+      'Puja Tealight Pack of 6 (₹279)',
+      'Puja Tealight Pack of 12 (₹499)',
+    ],
+    glow: 'rgba(235, 190, 120, 0.22)',
+    ctaLabel: 'DM to Order',
+  },
+  {
+    id: 'floral-glass-holder',
+    name: 'Floral Candle in Glass Holder',
+    status: 'available',
+    badge: 'Available Now',
+    scentProfile: 'Ribbed Glass Holder · Sculpted Wax Floral',
+    description:
+      'A multi-petaled pastel floral candle nestled inside a keepsake fluted glass tealight holder. Ready to place on your desk, shelf, or gift box.',
+    priceLabel: '₹249',
+    image: 'assets/images/floral-glass-holder.jpg',
+    imageAlt: 'Velmira Floral Candle inside a fluted blush-pink clear glass tealight holder',
+    glow: 'rgba(236, 178, 192, 0.24)',
     ctaLabel: 'DM to Order',
   },
   {
@@ -59,7 +125,7 @@ const CANDLES = [
     scentProfile: 'Lavender · Lemongrass · Hawaiian Breezes · Sandalwood',
     description:
       'Hand-poured 3.5g floral tealight candles sculpted in delicate rose and hibiscus shapes across pastel pink, peach, yellow, blue, and blush hues. Each assortment blends calming lavender, fresh lemongrass, Hawaiian Breezes, and warm sandalwood—ideal for pooja thalis, festive décor, and gifting.',
-    priceLabel: '3.5g each · Set / Singles · DM',
+    priceLabel: '₹49 each · Pack from ₹279',
     image: 'assets/images/floral-tealight-trio.jpg',
     imageAlt: 'Yellow, pink, and blue sculpted 3.5g floral tealight candles by Velmira',
     gallery: [
@@ -163,12 +229,12 @@ function updateDmPreview() {
   const note = noteInput.value.trim();
 
   const parts = [
-    `Hi Velmira! I'd love to order ${qty}x ${candle}.`,
+    `Hi Velmira! GLOW — I'd love to order ${qty}x ${candle}.`,
     city ? `Delivery area: ${city}.` : '',
     pincode ? `PIN Code: ${pincode}.` : '',
     phone ? `Contact: ${phone}.` : '',
     note ? `Note: ${note}.` : '',
-    'Please share price & availability!',
+    'Please share availability & payment details!',
   ].filter(Boolean);
 
   dmPreview.value = parts.join(' ');
